@@ -20,7 +20,7 @@ void wiel_leg(int stopien_wielo, double tablicaWag[], double tablicaZer[]){
         wagi[i] = 0.;
     }
 
-    for(int i = 0; i < stopien_wielo+1; i++){
+    for(int i = 0; i < stopien_wielo; i++){
         J_diag[i] = 0.0;
     }
 
@@ -43,14 +43,14 @@ void wiel_leg(int stopien_wielo, double tablicaWag[], double tablicaZer[]){
             }
 
             double g, r, shift;
-            g = (J_diag[index_wart] - J_diag[index_wart+1]) / (J_down[index_wart]*2.);
+            g = (J_diag[m-1] - J_diag[m]) / (J_down[m-1]*2.);
             r = sqrt(g*g + 1);
 
             if(g>= 0){
-                shift = J_diag[m] - J_diag[index_wart] + J_down[index_wart] / (g + r);  
+                shift = J_diag[m] - J_diag[m-1] + J_down[m-1] / (g + r);  
             }
             else {
-                shift = J_diag[m] - J_diag[index_wart] + J_down[index_wart] / (g - r);  
+                shift = J_diag[m] - J_diag[m-1] + J_down[m-1] / (g - r);  
             }
 
             double s = 1., c = 1., p = 0.;
@@ -103,19 +103,3 @@ void wiel_leg(int stopien_wielo, double tablicaWag[], double tablicaZer[]){
     delete [] J_down;
     delete [] wagi;
 }
-
-
-// template <typename FunkcjaT>
-// double kwad_gauss_leg(int N, double x_a, double x_b, FunkcjaT funkcja, double wezly[], double wagi[]){
-//     double t, wynik = 0.;
-
-//     wiel_leg(N, wagi, wezly);
-    
-//     for(int i = 0; i<N; i++){
-//         t = (x_a + x_b)/2. + wezly[i]*(x_b - x_a)/2.;
-
-//         wynik += (x_b - x_a)/2. * wagi[i] * funkcja(t);
-//     }
-
-//     return wynik;
-// }

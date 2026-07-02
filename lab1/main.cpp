@@ -3,7 +3,8 @@
 #include <fstream>
 #include <iomanip>
 #include "gauss_leg.h"
-#include "Eigen/Dense"
+#include <Eigen/Dense>
+#include <Eigen/Eigenvalues>
 
 double phi(int i, double xi){
     switch (i){
