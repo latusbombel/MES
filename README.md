@@ -1,12 +1,3 @@
-# Overview
-This repository contains implementations of the Finite Element Method (MES) applied to physical problems. The projects focus on building numerical solvers from scratch, from mesh generation to solving the resulting systems of equations. 
-# Technical Stack
-C++: Core numerical engine and matrix assembly.
-
-Gauss-Legendre: Custom quadrature implementation for numerical integration.
-
-Python: Post-processing and data visualization (Matplotlib).
-
 # MES (Metoda Elementów Skończonych / Finite Element Method)
 
 Repository containing C++ implementations, Python plotting scripts, reference materials, and numerical simulation outputs for 1D and 2D Finite Element Method (FEM / MES) labs and projects.
@@ -28,8 +19,3 @@ Repository containing C++ implementations, Python plotting scripts, reference ma
 * **Languages & Build**: C++ source/header files, `makefile`, and prebuilt binaries/object files (`.exe`, `.o`) alongside `.vscode` configuration files.
 * **Visualization & Data**: Python (`plot.py` scripts) generating `.png` charts and `.gif` animations from `.csv`, `.dat`, and `.txt` outputs.
 * **Documentation**: Course task and theory PDFs located within the respective lab and project folders.
-
-## Notes
-
-* Several folders contain compiled binaries (`.exe`, `.o`), archives (`.zip`), and large simulation outputs alongside source code. Consider adding a `.gitignore` if you plan to keep only source files and key artifacts tracked in Git.
-```[cite: 1]
